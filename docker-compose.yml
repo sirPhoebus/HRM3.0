@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  self_evolver:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: always
+    gpus: all
+    env_file:
+      - .env
+    volumes:
+      - ${STATE_DIR:-./state}:/app/state
+    working_dir: /app
+    command: ["python", "-m", "app.main"]
